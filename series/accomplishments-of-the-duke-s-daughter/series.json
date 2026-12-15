@@ -1,0 +1,55 @@
+{
+  "id": "accomplishments-of-the-duke-s-daughter",
+  "slug": "accomplishments-of-the-duke-s-daughter",
+  "repo": "n001",
+  "title": "Accomplishments of the Duke's Daughter",
+  "author": "Unknown Author",
+  "type": "official",
+  "status": "Ongoing",
+  "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg",
+  "description": "Synopsis not added yet.",
+  "genres": [],
+  "tags": [],
+  "items": [
+    {
+      "title": "Volume 1",
+      "url": "./vol-01.html",
+      "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"
+    },
+    {
+      "title": "Volume 2",
+      "url": "./vol-02.html",
+      "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"
+    },
+    {
+      "title": "Volume 3",
+      "url": "./vol-03.html",
+      "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"
+    },
+    {
+      "title": "Volume 4",
+      "url": "./vol-04.html",
+      "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"
+    },
+    {
+      "title": "Volume 5",
+      "url": "./vol-05.html",
+      "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"
+    },
+    {
+      "title": "Volume 6",
+      "url": "./vol-06.html",
+      "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"
+    },
+    {
+      "title": "Volume 7",
+      "url": "./vol-07.html",
+      "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"
+    },
+    {
+      "title": "Volume 8",
+      "url": "./vol-08.html",
+      "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"
+    }
+  ]
+}

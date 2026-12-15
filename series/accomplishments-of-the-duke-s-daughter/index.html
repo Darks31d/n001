@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <title id="pageTitle">Accomplishments of the Duke's Daughter | Light Novel Library</title>
+  <style>
+    :root {
+      --bg: #09090b; --fg: #f4f4f6; --card: #121215; --muted: #1b1b20; --muted-fg: #8e8e98;
+      --border: #242429; --accent: #e11d48; --nav-height: 4.5rem; --container-max: 1160px;
+      --container-px: clamp(1rem, 4vw, 2.5rem); --radius-md: 0.625rem; --radius-lg: 0.75rem;
+    }
+    html.light {
+      --bg: #fafafa; --fg: #09090b; --card: #ffffff; --muted: #f2f2f3; --muted-fg: #66666d; --border: #e4e4e7;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
+    body { min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    .site-header {
+      position: sticky; top: 0; z-index: 1000; width: 100%; height: var(--nav-height);
+      background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { max-width: var(--container-max); height: 100%; margin: 0 auto; padding: 0 var(--container-px); display: flex; align-items: center; justify-content: space-between; }
+    .nav-left { display: flex; align-items: center; gap: 1.4rem; }
+    .brand-link { display: inline-flex; align-items: center; gap: 0.6rem; }
+    .brand-logo { height: 32px; width: auto; max-width: 150px; object-fit: contain; }
+    .brand-label { font-size: 0.92rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .icon-btn { width: 2.4rem; height: 2.4rem; border-radius: 999px; border: 1px solid var(--border); background: var(--muted); display: inline-flex; align-items: center; justify-content: center; }
+    main { flex: 1; width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 2rem var(--container-px) 4.5rem; }
+    .series-hero { display: grid; grid-template-columns: clamp(135px, 23vw, 240px) 1fr; gap: clamp(1.1rem, 3vw, 2.2rem); align-items: start; margin-bottom: 2.75rem; }
+    .series-cover-box { aspect-ratio: 2 / 3; width: 100%; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: var(--muted); }
+    .series-cover-box img { width: 100%; height: 100%; object-fit: cover; }
+    .series-meta-col { display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; }
+    .series-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .badge { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.22rem 0.6rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted-fg); }
+    .series-title { font-size: clamp(1.5rem, 3.3vw, 2.5rem); font-weight: 800; line-height: 1.15; }
+    .series-author { font-size: 0.98rem; color: var(--muted-fg); }
+    .tags-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tag-chip { font-size: 0.78rem; font-weight: 600; padding: 0.32rem 0.75rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); }
+    .action-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.2rem; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.72rem 1.35rem; border-radius: var(--radius-lg); background: var(--fg); color: var(--bg); font-size: 0.88rem; font-weight: 700; }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.72rem 1.15rem; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--card); font-size: 0.88rem; font-weight: 700; }
+    .synopsis-text { max-width: 760px; font-size: 0.94rem; line-height: 1.65; color: var(--muted-fg); }
+    .chapters-section-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 1.1rem; }
+    .goto-row { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+    .goto-label { font-size: 0.84rem; font-weight: 700; }
+    .goto-input-wrap { display: inline-flex; align-items: center; gap: 0.5rem; height: 36px; padding: 0 0.75rem; min-width: 220px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); }
+    .goto-input-wrap input { border: none; background: transparent; outline: none; font-size: 0.84rem; width: 100%; }
+    .goto-input-wrap input::placeholder { color: var(--muted-fg); }
+    .chapter-list-rows { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+    .chapter-row { position: relative; display: flex; flex-direction: column; gap: 0.2rem; padding: 0.95rem 0.35rem; border-bottom: 1px solid var(--border); transition: background 0.15s ease; }
+    .chapter-row:hover { background: var(--muted); }
+    .chapter-row-title { font-size: 0.95rem; font-weight: 600; }
+    .chapter-row-title a::after { content: ""; position: absolute; inset: 0; }
+    .chapter-row-sub { font-size: 0.8rem; color: var(--muted-fg); }
+    .items-grid { display: grid; gap: clamp(0.8rem, 2vw, 1.4rem); grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 540px) { .items-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 820px) { .items-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 1060px) { .items-grid { grid-template-columns: repeat(5, 1fr); } }
+    .item-card { position: relative; display: flex; flex-direction: column; gap: 0.55rem; min-width: 0; }
+    .item-cover { aspect-ratio: 2 / 3; width: 100%; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); background: var(--muted); }
+    .item-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .item-title { font-size: 0.92rem; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .item-title a::after { content: ""; position: absolute; inset: 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <div class="nav-left">
+        <a href="https://darks31d.github.io/" class="brand-link">
+          <img class="brand-logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='36' viewBox='0 0 120 36'%3E%3Crect width='120' height='36' rx='6' fill='%23222225'/%3E%3Ctext x='60' y='23' font-family='sans-serif' font-size='13' font-weight='700' fill='%23ededed' text-anchor='middle'%3ELOGO PNG%3C/text%3E%3C/svg%3E" alt="Logo" />
+          <span class="brand-label">Novels</span>
+        </a>
+        <a href="https://darks31d.github.io/" style="font-size:0.9rem;color:var(--muted-fg);">← All Series</a>
+      </div>
+      <button id="themeToggle" type="button" class="icon-btn" aria-label="Toggle theme">☀/☾</button>
+    </nav>
+  </header>
+  <main>
+    <section class="series-hero">
+      <div class="series-cover-box"><img id="seriesCover" src="" alt="Accomplishments of the Duke's Daughter Cover" /></div>
+      <div class="series-meta-col">
+        <div class="series-badges">
+          <span id="typeBadge" class="badge">Official • Volumes</span>
+          <span id="statusBadge" class="badge">Ongoing</span>
+        </div>
+        <h1 id="seriesTitle" class="series-title">Accomplishments of the Duke's Daughter</h1>
+        <p id="seriesAuthor" class="series-author">Unknown Author</p>
+        <div id="tagsRow" class="tags-row"></div>
+        <div class="action-row">
+          <a id="startReadingBtn" href="./vol-01.html" class="btn-primary">Start Reading</a>
+          <button type="button" class="btn-secondary" onclick="toggleSaved()"><span id="bookmarkLabel">Add to List</span></button>
+        </div>
+        <p id="seriesSynopsis" class="synopsis-text">Synopsis not added yet.</p>
+      </div>
+    </section>
+    <section aria-labelledby="releasesHeading">
+      <h2 id="releasesHeading" class="chapters-section-title">Volumes</h2>
+      <div id="gotoBar" class="goto-row" style="display:none;">
+        <label for="chapterFilterInput" class="goto-label">Go to chapter</label>
+        <div class="goto-input-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+          <input id="chapterFilterInput" type="search" placeholder="Number or title" oninput="renderItems()" />
+        </div>
+      </div>
+      <div id="itemsGrid"></div>
+    </section>
+  </main>
+  <script>
+    const SERIES_DATA = {"id": "accomplishments-of-the-duke-s-daughter", "slug": "accomplishments-of-the-duke-s-daughter", "repo": "n001", "title": "Accomplishments of the Duke's Daughter", "author": "Unknown Author", "type": "official", "status": "Ongoing", "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg", "description": "Synopsis not added yet.", "genres": [], "tags": [], "items": [{"title": "Volume 1", "url": "./vol-01.html", "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"}, {"title": "Volume 2", "url": "./vol-02.html", "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"}, {"title": "Volume 3", "url": "./vol-03.html", "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"}, {"title": "Volume 4", "url": "./vol-04.html", "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"}, {"title": "Volume 5", "url": "./vol-05.html", "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"}, {"title": "Volume 6", "url": "./vol-06.html", "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"}, {"title": "Volume 7", "url": "./vol-07.html", "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"}, {"title": "Volume 8", "url": "./vol-08.html", "cover": "./assets/covers/accomplishments-of-the-duke-s-daughter.jpg"}]};
+    const COVER_PREFIX = "../../";
+    const savedTheme = localStorage.getItem("ln_theme");
+    if (savedTheme === "light") document.documentElement.classList.add("light");
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const isLight = document.documentElement.classList.toggle("light");
+      localStorage.setItem("ln_theme", isLight ? "light" : "dark");
+    });
+    function toCoverPath(p) {
+      if (!p) return "";
+      if (p.startsWith("data:") || p.startsWith("http")) return p;
+      const cleaned = p.replace(/^\.\//, "").replace(/^site\//, "");
+      return COVER_PREFIX + cleaned;
+    }
+    function toggleSaved() {
+      const k = "ln_saved_" + SERIES_DATA.id;
+      localStorage.getItem(k) === "1" ? localStorage.removeItem(k) : localStorage.setItem(k, "1");
+      renderSaved();
+    }
+    function renderSaved() {
+      document.getElementById("bookmarkLabel").textContent = localStorage.getItem("ln_saved_" + SERIES_DATA.id) === "1" ? "In List ✓" : "Add to List";
+    }
+    function renderItems() {
+      const isFan = SERIES_DATA.type === "fantranslation";
+      const items = SERIES_DATA.items || [];
+      const grid = document.getElementById("itemsGrid");
+      if (isFan) {
+        document.getElementById("gotoBar").style.display = "flex";
+        grid.className = "chapter-list-rows";
+        const q = (document.getElementById("chapterFilterInput")?.value || "").trim().toLowerCase();
+        const filtered = items.map((it, idx) => ({ ...it, chNum: idx + 1 })).filter(it => {
+          if (!q) return true;
+          return String(it.chNum).includes(q) || `ch. ${it.chNum}`.includes(q) || (it.title || "").toLowerCase().includes(q);
+        });
+        grid.innerHTML = filtered.map(it =>
+          `<div class="chapter-row"><div class="chapter-row-title"><a href="${it.url}">${it.title}</a></div><div class="chapter-row-sub">Ch. ${it.chNum}</div></div>`
+        ).join("");
+      } else {
+        document.getElementById("gotoBar").style.display = "none";
+        grid.className = "items-grid";
+        grid.innerHTML = items.map((it) => {
+          const ic = toCoverPath(it.cover || SERIES_DATA.cover);
+          return `<article class="item-card"><div class="item-cover"><img src="${ic}" alt="${it.title}" loading="lazy" /></div><h3 class="item-title"><a href="${it.url}">${it.title}</a></h3></article>`;
+        }).join("");
+      }
+    }
+    async function hydrate() {
+      try {
+        const sRes = await fetch("./series.json", { cache: "no-store" });
+        if (sRes.ok) {
+          const localS = await sRes.json();
+          Object.assign(SERIES_DATA, localS);
+          if (Array.isArray(localS.items) && localS.items.length) SERIES_DATA.items = localS.items;
+        }
+      } catch {}
+      const isFan = SERIES_DATA.type === "fantranslation";
+      document.title = `${SERIES_DATA.title} | Light Novel Library`;
+      document.getElementById("seriesTitle").textContent = SERIES_DATA.title;
+      document.getElementById("seriesAuthor").textContent = SERIES_DATA.author || "Unknown Author";
+      document.getElementById("seriesSynopsis").textContent = SERIES_DATA.description || "";
+      document.getElementById("statusBadge").textContent = SERIES_DATA.status || "Ongoing";
+      document.getElementById("typeBadge").textContent = isFan ? "Fan Translation • Chapters" : "Official • Volumes";
+      const cov = toCoverPath(SERIES_DATA.cover);
+      if (cov) document.getElementById("seriesCover").src = cov;
+      const tags = [...(SERIES_DATA.genres || []), ...(SERIES_DATA.tags || [])];
+      document.getElementById("tagsRow").innerHTML = tags.map((t) => `<span class="tag-chip">${t}</span>`).join("");
+      const items = SERIES_DATA.items || [];
+      if (items[0]?.url) document.getElementById("startReadingBtn").href = items[0].url;
+      document.getElementById("releasesHeading").textContent = isFan ? "Chapters" : "Volumes";
+      renderItems();
+      renderSaved();
+    }
+    hydrate();
+  </script>
+</body>
+</html>
